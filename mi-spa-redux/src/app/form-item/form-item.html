@@ -1,0 +1,38 @@
+<form [formGroup]="fg" (ngSubmit)="guardar()" class="mb-4">
+  <div class="mb-3">
+    <label for="nombre" class="form-label">Nombre</label>
+    <!-- Punto 5: input type="text" vinculado a formControlName -->
+    <input
+      type="text"
+      id="nombre"
+      class="form-control"
+      formControlName="nombre"
+      placeholder="Ej: RxJS Observables"
+    />
+    <!-- Punto 8: *ngIf y hasError() -->
+    <div class="text-danger small mt-1" *ngIf="fg.get('nombre')?.touched && fg.get('nombre')?.hasError('required')">
+      El nombre es obligatorio.
+    </div>
+    <div class="text-danger small mt-1" *ngIf="fg.get('nombre')?.touched && fg.get('nombre')?.hasError('longitudMinimaPersonalizada')">
+      El nombre debe tener al menos 4 caracteres.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="descripcion" class="form-label">Descripción</label>
+    <input
+      type="text"
+      id="descripcion"
+      class="form-control"
+      formControlName="descripcion"
+      placeholder="Ej: Programación reactiva en Angular"
+    />
+    <div class="text-danger small mt-1" *ngIf="fg.get('descripcion')?.touched && fg.get('descripcion')?.hasError('required')">
+      La descripción es obligatoria.
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary" [disabled]="fg.invalid">
+    Agregar elemento
+  </button>
+</form>

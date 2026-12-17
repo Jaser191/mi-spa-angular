@@ -1,0 +1,29 @@
+<div class="card shadow-sm">
+  <div class="card-header bg-primary text-white">
+    <h2 class="h4 mb-0">Lista Reactiva con Redux</h2>
+  </div>
+  <div class="card-body">
+    <!-- Punto 6: Componente padre recibe el evento @Output del componente hijo -->
+    <app-form-item (onItemAgregado)="agregar($event)"></app-form-item>
+
+    <ul class="list-group">
+      <li
+        class="list-group-item d-flex justify-content-between align-items-center"
+        *ngFor="let item of items$ | async"
+      >
+        <div>
+          <div class="fw-bold">{{ item.nombre }}</div>
+          <small class="text-muted">{{ item.descripcion }}</small>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <!-- Punto 10: Voto a favor, negativo y contador individual -->
+          <span class="badge bg-secondary">Votos: {{ item.votos }}</span>
+          <button class="btn btn-sm btn-success" (click)="votoPositivo(item.id)">+1</button>
+          <button class="btn btn-sm btn-warning" (click)="votoNegativo(item.id)">-1</button>
+          <button class="btn btn-sm btn-danger" (click)="borrar(item.id)">Borrar</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
