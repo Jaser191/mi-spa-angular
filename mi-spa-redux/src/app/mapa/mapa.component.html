@@ -1,0 +1,73 @@
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-dark text-white">
+    <h3 class="h5 mb-0">Mapa, Animación y Tracking de Clicks (Redux)</h3>
+  </div>
+  <div class="card-body">
+    <!-- Punto 2: Marker en mapa Mapbox con mensaje/popover al hacer click -->
+    <div style="height: 300px; width: 100%;" class="mb-3 position-relative border rounded overflow-hidden">
+      <mgl-map
+        [style]="'mapbox://styles/mapbox/streets-v9'"
+        [zoom]="[12]"
+        [center]="lngLat"
+      >
+        <mgl-marker [lngLat]="lngLat">
+          <button
+            type="button"
+            class="btn btn-danger btn-sm rounded-circle"
+            appTrackearClick
+            data-tracking-tags="mapa_marker,ubicacion_click"
+            (click)="toggleMarkerPopover()"
+          >
+            📍
+          </button>
+        </mgl-marker>
+        <mgl-popup *ngIf="mostrarPopover" [lngLat]="lngLat">
+          <div class="p-1">
+            <strong>Ubicación seleccionada</strong>
+            <p class="mb-0 small">Has hecho clic en el marcador del mapa.</p>
+          </div>
+        </mgl-popup>
+      </mgl-map>
+    </div>
+
+    <!-- Punto 3: Elemento con animación cuando cambia estadoAnimacion -->
+    <div [@panelAnim]="estadoAnimacion" class="alert alert-info mb-3">
+      Estado del panel animado: <strong>{{ estadoAnimacion }}</strong>
+    </div>
+
+    <!-- Punto 6: Botones usando la directiva appTrackearClick y tracking tags -->
+    <div class="d-flex gap-2 mb-3">
+      <button
+        type="button"
+        class="btn btn-primary btn-sm"
+        appTrackearClick
+        data-tracking-tags="boton_animacion,interaccion_usuario"
+        (click)="toggleMarkerPopover()"
+      >
+        Alternar animación y popover
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        appTrackearClick
+        data-tracking-tags="boton_prueba,interaccion_usuario"
+      >
+        Registrar click de prueba
+      </button>
+    </div>
+
+    <!-- Punto 7: Contadores reactivos desde Redux -->
+    <div class="mt-3">
+      <h6>Contadores de Tracking Tags (Redux):</h6>
+      <ul class="list-group" *ngIf="(tags$ | async) as tags">
+        <li
+          class="list-group-item d-flex justify-content-between align-items-center"
+          *ngFor="let key of obtenerClaves(tags)"
+        >
+          <span>{{ key }}</span>
+          <span class="badge bg-primary rounded-pill">{{ tags[key] }}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
